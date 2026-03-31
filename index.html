@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angular 19 — Part 2: Interview Topics Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070d19;
+    --surface: #0d1526;
+    --surface2: #121e35;
+    --surface3: #182540;
+    --border: #1e3050;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2eaf8;
+    --text-muted: #8fa8cc;
+    --text-dim: #4a6480;
+    --code-bg: #060c18;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 56px 32px 44px;
+    background: linear-gradient(160deg, #070d19 0%, #0a1428 50%, #06101f 100%);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse 50% 80% at 90% 20%, rgba(0,212,255,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(124,58,237,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 980px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 5px 14px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4.5vw, 52px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero-sub {
+    margin-top: 14px;
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 580px;
+  }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .pill {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    background: var(--surface2);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* LAYOUT */
+  .wrap { max-width: 980px; margin: 0 auto; padding: 36px 24px 60px; }
+
+  /* TOC */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 26px 30px;
+    margin-bottom: 48px;
+  }
+  .toc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 4px 20px;
+  }
+  .toc-grid a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px dashed rgba(30,48,80,0.6);
+    transition: color 0.2s;
+  }
+  .toc-grid a:hover { color: var(--accent); }
+  .toc-grid a .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    min-width: 24px;
+  }
+
+  /* SECTION */
+  .section { margin-bottom: 56px; scroll-margin-top: 16px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge-cyan { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.25); }
+  .badge-purple { background: rgba(124,58,237,0.1); color: #a78bfa; border: 1px solid rgba(124,58,237,0.25); }
+  .badge-green { background: rgba(16,185,129,0.1); color: var(--accent3); border: 1px solid rgba(16,185,129,0.25); }
+  .badge-amber { background: rgba(245,158,11,0.1); color: var(--accent4); border: 1px solid rgba(245,158,11,0.25); }
+  .badge-red { background: rgba(239,68,68,0.1); color: var(--accent5); border: 1px solid rgba(239,68,68,0.25); }
+  .badge-soft { background: rgba(143,168,204,0.08); color: var(--text-muted); border: 1px solid var(--border); }
+
+  .sec-head h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+  }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p { color: var(--text-muted); font-size: 14px; margin-bottom: 8px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+  @media(max-width:700px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+  /* CODE */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: 4px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #c9d8f0;
+    margin: 12px 0;
+  }
+  .kw { color: #ff7b72; }
+  .fn { color: #7dd3fc; }
+  .str { color: #a5d6ff; }
+  .cm { color: #566a82; font-style: italic; }
+  .dec { color: #fbbf24; }
+  .tp { color: #86efac; }
+  .num { color: #fdba74; }
+
+  /* BOXES */
+  .box-interview {
+    background: rgba(124,58,237,0.06);
+    border: 1px solid rgba(124,58,237,0.2);
+    border-left: 3px solid #7c3aed;
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-top: 14px;
+  }
+  .box-interview .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a78bfa;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .box-interview p { color: var(--text); font-size: 14px; line-height: 1.6; }
+
+  .box-example {
+    background: rgba(16,185,129,0.05);
+    border: 1px solid rgba(16,185,129,0.18);
+    border-left: 3px solid var(--accent3);
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin-top: 12px;
+  }
+  .box-example .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent3);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .box-example p { color: var(--text-muted); font-size: 14px; }
+
+  .box-warn {
+    background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-left: 3px solid var(--accent4);
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+  .box-warn p { color: var(--text-muted); font-size: 14px; }
+  .box-warn strong { color: var(--accent4); }
+
+  .box-tip {
+    background: rgba(0,212,255,0.04);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+  .box-tip p { color: var(--text-muted); font-size: 14px; }
+  .box-tip strong { color: var(--accent); }
+
+  /* TABLE */
+  .tbl { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  .tbl th {
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .tbl td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(30,48,80,0.4);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+  .tbl tr:hover td { background: rgba(255,255,255,0.015); }
+  .tbl td strong { color: var(--text); }
+  .tbl td code {
+    background: var(--code-bg);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--accent);
+  }
+
+  /* LIST */
+  ul.lst { list-style: none; padding: 0; }
+  ul.lst li {
+    padding: 4px 0 4px 20px;
+    position: relative;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  ul.lst li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 12px; top: 6px; }
+
+  ol.lst { padding-left: 22px; color: var(--text-muted); font-size: 14px; }
+  ol.lst li { padding: 4px 0; }
+
+  /* STEP */
+  .steps { display: flex; flex-direction: column; gap: 0; margin: 14px 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(30,48,80,0.4);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    background: var(--accent2);
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-body h4 { font-family: 'Syne', sans-serif; font-size: 14px; color: #fff; margin-bottom: 4px; }
+  .step-body p { font-size: 13.5px; color: var(--text-muted); }
+
+  /* COMPARE */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+  @media(max-width:600px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    background: var(--surface);
+  }
+  .compare-box h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-box.pro h4 { color: var(--accent3); border-color: rgba(16,185,129,0.2); }
+  .compare-box.con h4 { color: var(--accent5); border-color: rgba(239,68,68,0.2); }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin: 2px;
+  }
+  .t-cyan { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+  .t-green { background: rgba(16,185,129,0.1); color: var(--accent3); border: 1px solid rgba(16,185,129,0.2); }
+  .t-amber { background: rgba(245,158,11,0.1); color: var(--accent4); border: 1px solid rgba(245,158,11,0.2); }
+  .t-red { background: rgba(239,68,68,0.1); color: var(--accent5); border: 1px solid rgba(239,68,68,0.2); }
+  .t-purple { background: rgba(124,58,237,0.1); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: linear-gradient(90deg, var(--accent) 0%, var(--border) 30%, transparent 100%); margin: 50px 0; }
+
+  /* AGILE */
+  .sprint-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  @media(max-width:700px) { .sprint-board { grid-template-columns: repeat(2,1fr); } }
+  .sprint-col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+  }
+  .sprint-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ticket {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .ticket .tid { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-dim); margin-bottom: 2px; }
+
+  footer { text-align: center; padding: 40px 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Angular 19 · Part 2 · Interview Prep</div>
+    <h1>Extra Topics <em>Explained</em><br>Simply & Clearly</h1>
+    <p class="hero-sub">Covering all your additional questions — from two-way binding approaches, API calls, routing fixes, change detection, DI, validation, *ngIf pitfalls, Agile, Jira, challenges, and new Angular 19 concepts.</p>
+    <div class="hero-pills">
+      <span class="pill">Input Ways</span>
+      <span class="pill">API Fetching</span>
+      <span class="pill">Route Redirects</span>
+      <span class="pill">Change Detection</span>
+      <span class="pill">DI Explained</span>
+      <span class="pill">Custom Validators</span>
+      <span class="pill">*ngIf vs @if</span>
+      <span class="pill">Agile & Jira</span>
+      <span class="pill">New Angular 19</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-title">📋 What's Inside</div>
+  <div class="toc-grid">
+    <a href="#t1"><span class="num">01</span> Two Input Ways</a>
+    <a href="#t2"><span class="num">02</span> Fetching API Data</a>
+    <a href="#t3"><span class="num">03</span> Route Empty Path Fix</a>
+    <a href="#t4"><span class="num">04</span> Change Detection Deep Dive</a>
+    <a href="#t5"><span class="num">05</span> Dependency Injection</a>
+    <a href="#t6"><span class="num">06</span> Unique Field Validation</a>
+    <a href="#t7"><span class="num">07</span> *ngIf Disadvantages</a>
+    <a href="#t8"><span class="num">08</span> Agile Methodology</a>
+    <a href="#t9"><span class="num">09</span> Handling Jira Blockers</a>
+    <a href="#t10"><span class="num">10</span> Challenges You Faced</a>
+    <a href="#t11"><span class="num">11</span> Dealing with Feature Challenges</a>
+    <a href="#t12"><span class="num">12</span> New Angular 19 Concepts</a>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 1: TWO INPUT WAYS -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="t1">
+  <div class="sec-head">
+    <span class="sec-badge badge-cyan">01</span>
+    <h2>Two Different Ways to Implement Input &amp; React to Value Changes</h2>
+  </div>
+
+  <div class="box-tip">
+    <p><strong>The question:</strong> When the user types in an input field or changes a value, you want to capture it and act on it. There are two main approaches in Angular.</p>
+  </div>
+
+  <!-- WAY 1 -->
+  <div class="card">
+    <h3 style="color: var(--accent);">🔵 Way 1 — Template-Driven: Using [(ngModel)] with (ngModelChange)</h3>
+    <p>Simple two-way binding. Best for small/simple forms. The input value is tied directly to a component variable. Use <code>(ngModelChange)</code> to detect when the value changes.</p>
+    <pre><span class="cm">// component.ts</span>
+<span class="kw">import</span> { <span class="tp">FormsModule</span> } <span class="kw">from</span> <span class="str">'@angular/forms'</span>;
+
+<span class="kw">export class</span> <span class="tp">SearchComponent</span> {
+  searchText = <span class="str">''</span>;
+
+  <span class="fn">onSearchChange</span>(value: <span class="tp">string</span>) {
+    console.<span class="fn">log</span>(<span class="str">'User typed:'</span>, value);
+    <span class="cm">// Call API here or filter data</span>
+    <span class="kw">this</span>.<span class="fn">filterProducts</span>(value);
+  }
+}</pre>
+    <pre><span class="cm">&lt;!-- template --&gt;</span>
+&lt;input
+  [(ngModel)]="searchText"
+  (ngModelChange)="onSearchChange($event)"
+  placeholder="Search products..."&gt;
+
+&lt;p&gt;You typed: {{ searchText }}&lt;/p&gt;</pre>
+    <p style="margin-top:10px;"><strong>How it works:</strong> <code>[(ngModel)]</code> keeps the variable in sync (two-way). <code>(ngModelChange)</code> fires a method every time the value changes so you can react to it.</p>
+  </div>
+
+  <!-- WAY 2 -->
+  <div class="card">
+    <h3 style="color: #a78bfa;">🟣 Way 2 — Reactive: Using FormControl with valueChanges Observable</h3>
+    <p>The powerful, professional way. The input is connected to a <code>FormControl</code>. Changes are an <strong>Observable stream</strong> — you can use RxJS operators like <code>debounceTime</code> to wait before reacting (prevents API call on every keystroke).</p>
+    <pre><span class="cm">// component.ts</span>
+<span class="kw">import</span> { <span class="tp">FormControl</span>, <span class="tp">ReactiveFormsModule</span> } <span class="kw">from</span> <span class="str">'@angular/forms'</span>;
+<span class="kw">import</span> { <span class="fn">debounceTime</span>, <span class="fn">distinctUntilChanged</span>, <span class="fn">switchMap</span> } <span class="kw">from</span> <span class="str">'rxjs/operators'</span>;
+
+<span class="kw">export class</span> <span class="tp">SearchComponent</span> <span class="kw">implements</span> <span class="tp">OnInit</span>, <span class="tp">OnDestroy</span> {
+  searchControl = <span class="kw">new</span> <span class="tp">FormControl</span>(<span class="str">''</span>);
+  results: <span class="tp">Product</span>[] = [];
+  <span class="kw">private</span> destroyRef = <span class="fn">inject</span>(<span class="tp">DestroyRef</span>);
+
+  <span class="fn">ngOnInit</span>() {
+    <span class="kw">this</span>.searchControl.valueChanges.<span class="fn">pipe</span>(
+      <span class="fn">debounceTime</span>(<span class="num">400</span>),          <span class="cm">// Wait 400ms after last keypress</span>
+      <span class="fn">distinctUntilChanged</span>(),   <span class="cm">// Only if value actually changed</span>
+      <span class="fn">switchMap</span>(query =>         <span class="cm">// Cancel old, start new API call</span>
+        <span class="kw">this</span>.productService.<span class="fn">search</span>(query ?? <span class="str">''</span>)
+      ),
+      <span class="fn">takeUntilDestroyed</span>(<span class="kw">this</span>.destroyRef) <span class="cm">// auto cleanup</span>
+    ).<span class="fn">subscribe</span>(data => <span class="kw">this</span>.results = data);
+  }
+}</pre>
+    <pre><span class="cm">&lt;!-- template --&gt;</span>
+&lt;input [formControl]="searchControl" placeholder="Search..."&gt;
+&lt;div *ngFor="let r of results"&gt;{{ r.name }}&lt;/div&gt;</pre>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <table class="tbl">
+    <tr><th>Feature</th><th>Way 1: ngModel + ngModelChange</th><th>Way 2: FormControl + valueChanges ✅</th></tr>
+    <tr><td>Approach</td><td>Template-driven</td><td>Reactive</td></tr>
+    <tr><td>Debounce / delay</td><td>Manual with setTimeout</td><td>✅ Easy with debounceTime()</td></tr>
+    <tr><td>Cancel old API calls</td><td>❌ Needs manual handling</td><td>✅ switchMap does it</td></tr>
+    <tr><td>Unit testing</td><td>Harder</td><td>✅ Very easy</td></tr>
+    <tr><td>Best for</td><td>Simple fields</td><td>Search, complex forms ✅</td></tr>
+  </table>
+
+  <div class="box-interview">
+    <div class="lbl">💬 Interview Answer</div>
+    <p>Two approaches: Template-driven uses <code>[(ngModel)]</code> with <code>(ngModelChange)</code> to detect changes — simple but limited. Reactive approach uses a <code>FormControl</code> with the <code>valueChanges</code> Observable — allows <code>debounceTime</code> and <code>switchMap</code> to create an efficient, cancellable search that doesn't spam the API with every keystroke.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 2: API DATA FETCHING -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="t2">
+  <div class="sec-head">
+    <span class="sec-badge badge-green">02</span>
+    <h2>How to Fetch API Data in Angular</h2>
+  </div>
+
+  <div class="box-tip">
+    <p><strong>The question:</strong> "I have API data — how do I fetch it?" — Step-by-step guide.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Register HttpClient in app config (Angular 19 standalone)</h4>
+        <p>Tell Angular you want to use HTTP — done once in <code>app.config.ts</code></p>
+        <pre><span class="kw">import</span> { <span class="fn">provideHttpClient</span> } <span class="kw">from</span> <span class="str">'@angular/common/http'</span>;
+
+<span class="kw">export const</span> appConfig: <span class="tp">ApplicationConfig</span> = {
+  providers: [<span class="fn">provideHttpClient</span>()]
+};</pre>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Create a Service to hold API logic</h4>
+        <p>Services are the right place for API calls — not directly in components.</p>
+        <pre><span class="dec">@Injectable</span>({ providedIn: <span class="str">'root'</span> })
+<span class="kw">export class</span> <span class="tp">ProductService</span> {
+  <span class="kw">private</span> apiUrl = <span class="str">'https://api.example.com/products'</span>;
+
+  <span class="kw">constructor</span>(<span class="kw">private</span> http: <span class="tp">HttpClient</span>) {}
+
+  <span class="fn">getAll</span>(): <span class="tp">Observable</span>&lt;<span class="tp">Product</span>[]&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="tp">Product</span>[]&gt;(<span class="kw">this</span>.apiUrl);
+  }
+
+  <span class="fn">getById</span>(id: <span class="tp">number</span>): <span class="tp">Observable</span>&lt;<span class="tp">Product</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="tp">Product</span>&gt;(<span class="str">`${this.apiUrl}/${id}`</span>);
+  }
+}</pre>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Use the service in a Component</h4>
+        <pre><span class="kw">export class</span> <span class="tp">ProductListComponent</span> <span class="kw">implements</span> <span class="tp">OnInit</span> {
+  products: <span class="tp">Product</span>[] = [];
+  isLoading = <span class="kw">true</span>;
+  error = <span class="str">''</span>;
+
+  <span class="kw">constructor</span>(<span class="kw">private</span> productService: <span class="tp">ProductService</span>) {}
+
+  <span class="fn">ngOnInit</span>() {
+    <span class="kw">this</span>.productService.<span class="fn">getAll</span>().<span class="fn">pipe</span>(
+      <span class="fn">catchError</span>(err => {
+        <span class="kw">this</span>.error = <span class="str">'Failed to load products'</span>;
+        <span class="kw">return</span> <span class="fn">of</span>([]);  <span class="cm">// return empty array on error</span>
+      }),
+      <span class="fn">finalize</span>(() => <span class="kw">this</span>.isLoading = <span class="kw">false</span>)
+    ).<span class="fn">subscribe</span>(data => <span class="kw">this</span>.products = data);
+  }
+}</pre>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Display in Template with loading state</h4>
+        <pre>&lt;div *ngIf="isLoading"&gt;⏳ Loading...&lt;/div&gt;
+&lt;div *ngIf="error" class="error"&gt;{{ error }}&lt;/div&gt;
+&lt;div *ngFor="let p of products; trackBy: trackById"&gt;
+  {{ p.name }} — {{ p.price | currency }}
+&lt;/div&gt;</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- BONUS: async pipe approach -->
+  <div class="card" style="border-color: rgba(0,212,255,0.2);">
+    <h3 style="color:var(--accent);">⚡ Pro Way: Using async pipe (no manual subscribe)</h3>
+    <p>The cleanest approach — no subscribe, no unsubscribe needed. Template handles everything.</p>
+    <pre><span class="cm">// component.ts</span>
+products$: <span class="tp">Observable</span>&lt;<span class="tp">Product</span>[]&gt; = <span class="kw">this</span>.productService.<span class="fn">getAll</span>();</pre>
+    <pre><span class="cm">&lt;!-- template --&gt;</span>
+&lt;ng-container *ngIf="products$ | async as products; else loading"&gt;
+  &lt;div *ngFor="let p of products"&gt;{{ p.name }}&lt;/div&gt;
+&lt;/ng-container&gt;
+&lt;ng-template #loading&gt;&lt;p&gt;Loading...&lt;/p&gt;&lt;/ng-template&gt;</pre>
+  </div>
+
+  <div class="box-interview">
+    <div class="lbl">💬 Interview Answer</div>
+    <p>Register <code>provideHttpClient()</code> in app config. Create a service with <code>HttpClient</code> injected to return typed Observables. In the component's <code>ngOnInit</code>, call the service and subscribe — or better, use the <code>async pipe</code> in the template which auto-subscribes and unsubscribes, preventing memory leaks.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 3: ROUTE EMPTY PATH FIX -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="t3">
+  <div class="sec-head">
+    <span class="sec-badge badge-amber">03</span>
+    <h2>Empty Path in Routing — What to Write to Fix Navigation</h2>
+  </div>
+
+  <div class="box-tip">
+    <p><strong>The question:</strong> "In routing path we declare empty — what else do we write to fix the navigation of the application?"</p>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--accent4);">🗺️ The Problem</h3>
+    <p>When a user visits <code>http://yourapp.com/</code> (empty URL), the app doesn't know where to go. You need to tell it: <strong>"redirect empty URL to a real page."</strong></p>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--accent3);">✅ The Fix — pathMatch: 'full' + redirectTo</h3>
+    <pre><span class="kw">const</span> routes: <span class="tp">Routes</span> = [
+  <span class="cm">// 1. Empty path → redirect to /home</span>
+  { 
+    path: <span class="str">''</span>, 
+    redirectTo: <span class="str">'home'</span>,       <span class="cm">// where to go</span>
+    pathMatch: <span class="str">'full'</span>         <span class="cm">// REQUIRED: match only EXACT empty URL</span>
+  },
+
+  <span class="cm">// 2. Your actual routes</span>
+  { path: <span class="str">'home'</span>, component: <span class="tp">HomeComponent</span> },
+  { path: <span class="str">'products'</span>, component: <span class="tp">ProductsComponent</span> },
+  { path: <span class="str">'product/:id'</span>, component: <span class="tp">ProductDetailComponent</span> },
+
+  <span class="cm">// 3. Wildcard — catch all unknown URLs (404 page)</span>
+  { path: <span class="str">'**'</span>, component: <span class="tp">NotFoundComponent</span> }
+];</pre>
+  </div>
+
+  <div class="box-warn">
+    <p><strong>Why pathMatch: 'full' is required:</strong> Without it, Angular's default is <code>prefix</code> matching — the empty string <code>''</code> is a prefix of EVERY URL, so every route would redirect. <code>pathMatch: 'full'</code> means "only match when the entire URL is empty".</p>
+  </div>
+
+  <table class="tbl">
+    <tr><th>Scenario</th><th>What to use</th><th>Why</th></tr>
+    <tr><td>Empty URL → redirect</td><td><code>path: '', redirectTo: 'home', pathMatch: 'full'</code></td><td>Default landing page</td></tr>
+    <tr><td>Unknown URL → 404</td><td><code>path: '**', component: NotFoundComponent</code></td><td>Must be LAST route</td></tr>
+    <tr><td>Show component directly</td><td><code>path: '', component: HomeComponent</code></td><td>No redirect needed</td></tr>
+    <tr><td>Get data before loading</td><td><code>resolve: { data: MyResolver }</code></td><td>Pre-fetch route data</td></tr>
+  </table>
+
+  <div class="card" style="border-color: rgba(124,58,237,0.2);">
+    <h3 style="color:#a78bfa;">📦 Complete Real-World Routing Setup</h3>
+    <pre><span class="kw">export const</span> routes: <span class="tp">Routes</span> = [
+  <span class="cm">// Default redirect</span>
+  { path: <span class="str">''</span>, redirectTo: <span class="str">'dashboard'</span>, pathMatch: <span class="str">'full'</span> },
+
+  <span class="cm">// Auth routes</span>
+  { path: <span class="str">'login'</span>, component: <span class="tp">LoginComponent</span> },
+
+  <span class="cm">// Protected lazy routes</span>
+  { 
+    path: <span class="str">'dashboard'</span>, 
+    loadComponent: () => <span class="fn">import</span>(<span class="str">'./dashboard/dashboard.component'</span>)
+      .<span class="fn">then</span>(m => m.<span class="tp">DashboardComponent</span>),
+    canActivate: [<span class="fn">authGuard</span>]
+  },
+  { 
+    path: <span class="str">'products'</span>,
+    loadChildren: () => <span class="fn">import</span>(<span class="str">'./products/products.routes'</span>)
+      .<span class="fn">then</span>(m => m.productRoutes),
+    canActivate: [<span class="fn">authGuard</span>]
+  },
+
+  <span class="cm">// 404 — ALWAYS LAST</span>
+  { path: <span class="str">'**'</span>, redirectTo: <span class="str">'dashboard'</span> }
+];</pre>
+  </div>
+
+  <div class="box-interview">
+    <div class="lbl">💬 Interview Answer</div>
+    <p>For empty path, use <code>redirectTo</code> with <code>pathMatch: 'full'</code> to redirect users to the default page. Without <code>pathMatch: 'full'</code>, Angular matches the empty string as a prefix of every URL causing infinite redirects. Always place the wildcard route <code>**</code> last as the catch-all for 404 handling.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 4: CHANGE DETECTION -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="t4">
+  <div class="sec-head">
+    <span class="sec-badge badge-cyan">04</span>
+    <h2>What Happens When We Use Change Detection Method?</h2>
+  </div>
+
+  <div class="box-tip">
+    <p><strong>The question:</strong> "What happens when we use change detection method?" — Full deep dive.</p>
+  </div>
+
+  <div class="card">
+    <h3>🔄 What Change Detection Does</h3>
+    <p>Change detection is Angular's process of <strong>checking if any data in the component has changed</strong> and updating the DOM accordingly. It runs automatically after every event (click, HTTP response, setTimeout, etc.).</p>
+    <p>Think of it as Angular asking: <em>"Has anything changed? If yes, update the screen."</em></p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--accent4);">⚠️ Default Strategy</h3>
+      <p>Angular checks <strong>every single component</strong> in the tree, top to bottom, every time any event fires — even if only one component's data changed.</p>
+      <ul class="lst" style="margin-top:8px">
+        <li>Simple and safe</li>
+        <li>Can be slow with large apps</li>
+        <li>100 components = 100 checks per click</li>
+      </ul>
+      <pre style="margin-top:10px"><span class="dec">@Component</span>({
+  changeDetection: <span class="tp">ChangeDetectionStrategy</span>.Default
+})</pre>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--accent3);">✅ OnPush Strategy</h3>
+      <p>Angular only checks this component when:</p>
+      <ul class="lst" style="margin-top:8px">
+        <li>An <code>@Input</code> reference changes (new object)</li>
+        <li>An event inside the component fires</li>
+        <li>An Observable used with <code>async</code> pipe emits</li>
+        <li>You call <code>markForCheck()</code> manually</li>
+      </ul>
+      <pre style="margin-top:10px"><span class="dec">@Component</span>({
+  changeDetection: <span class="tp">ChangeDetectionStrategy</span>.OnPush
+})</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--accent);">🔧 Manual Change Detection Methods</h3>
+    <pre><span class="kw">export class</span> <span class="tp">MyComponent</span> {
+  <span class="kw">constructor</span>(<span class="kw">private</span> cdr: <span class="tp">ChangeDetectorRef</span>) {}
+
+  <span class="cm">// Force this component to re-check right now</span>
+  <span class="fn">refresh</span>() {
+    <span class="kw">this</span>.cdr.<span class="fn">detectChanges</span>();
+  }
+
+  <span class="cm">// Mark for next change detection cycle</span>
+  <span class="fn">markDirty</span>() {
+    <span class="kw">this</span>.cdr.<span class="fn">markForCheck</span>();
+  }
+
+  <span class="cm">// Stop checking this component (and its children)</span>
+  <span class="fn">pauseCD</span>() {
+    <span class="kw">this</span>.cdr.<span class="fn">detach</span>();
+  }
+
+  <span class="cm">// Resume checking</span>
+  <span class="fn">resumeCD</span>() {
+    <span class="kw">this</span>.cdr.<span class="fn">reattach</span>();
+  }
+}</pre>
+
+    <table class="tbl" style="margin-top:14px">
+      <tr><th>Method</th><th>What it does</th><th>When to use</th></tr>
+      <tr><td><code>detectChanges()</code></td><td>Runs CD immediately on this component</td><td>After async operation outside Angular (WebSocket, manual DOM)</td></tr>
+      <tr><td><code>markForCheck()</code></td><td>Schedules component for next CD cycle</td><td>OnPush + service data changed</td></tr>
+      <tr><td><code>detach()</code></td><td>Removes component from CD tree</td><td>Performance: charts, real-time data</td></tr>
+      <tr><td><code>reattach()</code></td><td>Reconnects to CD tree</td><td>After detach — re-enable checking</td></tr>
+    </table>
+  </div>
+
+  <div class="box-example">
+    <div class="lbl">🏗️ Real Project Example</div>
+    <p>In a real-time stock price dashboard updating every 100ms via WebSocket, we used <code>detach()</code> to remove components from Angular's CD cycle. We then called <code>detectChanges()</code> manually only when a price actually changed — reducing CPU usage by 80%.</p>
+  </div>
+
+  <div class="box-interview">
+    <div class="lbl">💬 Interview Answer</div>
+    <p>Angular's Default strategy checks every component on every event — safe but slow at scale. OnPush limits checks to when <code>@Input</code> references change or an Observable emits. For manual control, <code>ChangeDetectorRef</code> provides <code>detectChanges()</code> to force a check, <code>markForCheck()</code> to schedule one, and <code>detach()</code>/<code>reattach()</code> to completely opt out for high-frequency updates.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 5: DEPENDENCY INJECTION -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="t5">
+  <div class="sec-head">
+    <span class="sec-badge badge-purple">05</span>
+    <h2>Dependency Injection — Simple Explanation</h2>
+  </div>
+
+  <div class="card">
+    <h3>🍕 Simple Real-World Analogy</h3>
+    <p>Imagine you're at a restaurant. You don't go into the kitchen and cook your food yourself. You just <strong>ask the waiter</strong> (Angular's DI system) and the food arrives.</p>
+    <p>DI means: <strong>don't create things yourself — ask Angular to provide them.</strong></p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--accent5);">❌ Without DI (Bad)</h3>
+      <pre><span class="kw">export class</span> <span class="tp">OrderComponent</span> {
+  <span class="cm">// You create the service manually</span>
+  <span class="cm">// Tightly coupled, hard to test</span>
+  service = <span class="kw">new</span> <span class="tp">OrderService</span>();
+  
+  <span class="fn">ngOnInit</span>() {
+    <span class="cm">// But OrderService needs HttpClient...</span>
+    <span class="cm">// Now you must create that too!</span>
+    <span class="cm">// Gets messy fast.</span>
+  }
+}</pre>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--accent3);">✅ With DI (Correct)</h3>
+      <pre><span class="kw">export class</span> <span class="tp">OrderComponent</span> {
+  <span class="cm">// Angular creates & provides it for you</span>
+  <span class="kw">constructor</span>(
+    <span class="kw">private</span> orderService: <span class="tp">OrderService</span>,
+    <span class="kw">private</span> router: <span class="tp">Router</span>
+  ) {}
+  <span class="cm">// You just USE them — Angular handles creation</span>
+}</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔑 How DI Works — The 3 Steps</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Register the service with Angular's injector</h4>
+          <p>Using <code>@Injectable({ providedIn: 'root' })</code> — tells Angular: "This service exists. Create one instance and share it with everyone."</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Request it in the constructor</h4>
+          <p>Angular sees <code>private userService: UserService</code> in the constructor and automatically passes the right instance.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Angular handles the lifecycle</h4>
+          <p>The injector keeps the singleton alive for the app's lifetime. You never worry about creating or destroying it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--accent);">🆕 inject() Function (Angular 14+, preferred in 19)</h3>
+    <p>Modern Angular allows using <code>inject()</code> instead of constructor injection. Cleaner, works in standalone functions (guards, resolvers).</p>
+    <pre><span class="cm">// Old way — constructor</span>
+<span class="kw">constructor</span>(<span class="kw">private</span> http: <span class="tp">HttpClient</span>) {}
+
+<span class="cm">// New way — inject() function (Angular 19 preferred)</span>
+<span class="kw">export class</span> <span class="tp">ProductComponent</span> {
+  <span class="kw">private</span> http = <span class="fn">inject</span>(<span class="tp">HttpClient</span>);
+  <span class="kw">private</span> router = <span class="fn">inject</span>(<span class="tp">Router</span>);
+}
+
+<span class="cm">// Works in guards (functional)</span>
+<span class="kw">export const</span> <span class="fn">authGuard</span>: <span class="tp">CanActivateFn</span> = () => {
+  <span class="kw">const</span> auth = <span class="fn">inject</span>(<span class="tp">AuthService</span>);  <span class="cm">// inject outside class!</span>
+  <span class="kw">return</span> auth.isLoggedIn;
+};</pre>
+  </div>
+
+  <div class="box-interview">
+    <div class="lbl">💬 Interview Answer</div>
+    <p>Dependency Injection is Angular's mechanism for providing class instances automatically. Instead of using <code>new Service()</code>, you declare a dependency in the constructor and Angular's injector provides a shared singleton instance. In Angular 19, the functional <code>inject()</code> is preferred over constructor injection as it works in standalone functions like guards and resolvers.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 6: UNIQUE FIELD VALIDATION -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="t6">
+  <div class="sec-head">
+    <span class="sec-badge badge-green">06</span>
+    <h2>Unique User Field Validation (e.g., Username / Email already exists)</h2>
+  </div>
+
+  <div class="box-tip">
+    <p><strong>The question:</strong> "I have a unique user field — how to validate?" — Example: checking if username or email is already taken via an API call.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--accent3);">✅ Method 1: Async Validator</h3>
+      <p>The Angular-native way. Create an <code>AsyncValidatorFn</code> that calls the API and returns errors if taken. Shows validation in real-time as the user types.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:#a78bfa;">🔵 Method 2: On Submit Check</h3>
+      <p>Call the API on form submit. If server returns a conflict error (409), manually set the error on the form control using <code>setErrors()</code>.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--accent3);">✅ Full Implementation: Async Validator</h3>
+    <pre><span class="cm">// Step 1: Create the validator function</span>
+<span class="kw">import</span> { <span class="tp">AbstractControl</span>, <span class="tp">AsyncValidatorFn</span>, <span class="tp">ValidationErrors</span> } <span class="kw">from</span> <span class="str">'@angular/forms'</span>;
+
+<span class="kw">export function</span> <span class="fn">uniqueUsernameValidator</span>(userService: <span class="tp">UserService</span>): <span class="tp">AsyncValidatorFn</span> {
+  <span class="kw">return</span> (control: <span class="tp">AbstractControl</span>): <span class="tp">Observable</span>&lt;<span class="tp">ValidationErrors</span> | <span class="kw">null</span>&gt; => {
+    <span class="kw">if</span> (!control.value) <span class="kw">return</span> <span class="fn">of</span>(<span class="kw">null</span>);  <span class="cm">// No value = no check</span>
+
+    <span class="kw">return</span> userService.<span class="fn">checkUsername</span>(control.value).<span class="fn">pipe</span>(
+      <span class="fn">debounceTime</span>(<span class="num">400</span>),              <span class="cm">// Wait before calling API</span>
+      <span class="fn">map</span>(isTaken => isTaken 
+        ? { usernameTaken: <span class="kw">true</span> }    <span class="cm">// Return error object if taken</span>
+        : <span class="kw">null</span>                         <span class="cm">// Null = valid</span>
+      ),
+      <span class="fn">catchError</span>(() => <span class="fn">of</span>(<span class="kw">null</span>))     <span class="cm">// If API fails, don't block</span>
+    );
+  };
+}</pre>
+
+    <pre><span class="cm">// Step 2: Add to FormControl as 3rd argument (async validators)</span>
+<span class="kw">export class</span> <span class="tp">RegisterComponent</span> {
+  <span class="kw">private</span> userService = <span class="fn">inject</span>(<span class="tp">UserService</span>);
+
+  form = <span class="kw">new</span> <span class="fn">inject</span>(<span class="tp">FormBuilder</span>).<span class="fn">group</span>({
+    username: [
+      <span class="str">''</span>,
+      [<span class="tp">Validators</span>.required, <span class="tp">Validators</span>.<span class="fn">minLength</span>(<span class="num">3</span>)],   <span class="cm">// sync validators</span>
+      [<span class="fn">uniqueUsernameValidator</span>(<span class="kw">this</span>.userService)]            <span class="cm">// async validator (3rd arg)</span>
+    ],
+    email: [
+      <span class="str">''</span>,
+      [<span class="tp">Validators</span>.required, <span class="tp">Validators</span>.email],
+      [<span class="fn">uniqueEmailValidator</span>(<span class="kw">this</span>.userService)]
+    ]
+  });
+
+  <span class="cm">// Helper getter for easy template access</span>
+  <span class="kw">get</span> <span class="fn">username</span>() { <span class="kw">return</span> <span class="kw">this</span>.form.<span class="fn">get</span>(<span class="str">'username'</span>)!; }
+}</pre>
+
+    <pre><span class="cm">&lt;!-- Step 3: Show validation in template --&gt;</span>
+&lt;input formControlName="username"&gt;
+
+&lt;div *ngIf="username.pending"&gt;⏳ Checking availability...&lt;/div&gt;
+
+&lt;div *ngIf="username.errors?.['required']"&gt;Username is required&lt;/div&gt;
+&lt;div *ngIf="username.errors?.['minlength']"&gt;Min 3 characters&lt;/div&gt;
+&lt;div *ngIf="username.errors?.['usernameTaken']" class="error"&gt;
+  ❌ This username is already taken
+&lt;/div&gt;
+&lt;div *ngIf="username.valid"&gt;✅ Username available&lt;/div&gt;</pre>
+  </div>
+
+  <div class="card" style="border-color: rgba(245,158,11,0.2);">
+    <h3 style="color:var(--accent4);">🔵 Method 2: Manual setErrors on Submit</h3>
+    <pre><span class="fn">onSubmit</span>() {
+  <span class="kw">this</span>.userService.<span class="fn">register</span>(<span class="kw">this</span>.form.value).<span class="fn">pipe</span>(
+    <span class="fn">catchError</span>(err => {
+      <span class="kw">if</span> (err.status === <span class="num">409</span>) {  <span class="cm">// Conflict = already exists</span>
+        <span class="kw">this</span>.form.<span class="fn">get</span>(<span class="str">'username'</span>)!.<span class="fn">setErrors</span>({ usernameTaken: <span class="kw">true</span> });
+      }
+      <span class="kw">return</span> <span class="fn">throwError</span>(() => err);
+    })
+  ).<span class="fn">subscribe</span>();
+}</pre>
+  </div>
+
+  <div class="box-interview">
+    <div class="lbl">💬 Interview Answer</div>
+    <p>For unique field validation, I create an <code>AsyncValidatorFn</code> that calls a backend API with the field value. Using <code>debounceTime</code> prevents API calls on every keystroke. The validator returns <code>{ usernameTaken: true }</code> if taken or <code>null</code> if valid. The template shows the error using <code>control.errors?.['usernameTaken']</code> and <code>control.pending</code> for a "checking..." state.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 7: *ngIf DISADVANTAGES -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="t7">
+  <div class="sec-head">
+    <span class="sec-badge badge-red">07</span>
+    <h2>*ngIf — Disadvantages &amp; the Better Alternative (@if)</h2>
+  </div>
+
+  <div class="card">
+    <h3>❓ What *ngIf Does</h3>
+    <p><code>*ngIf</code> completely adds or removes a DOM element based on a condition. When false: <strong>element is destroyed</strong>. When true: <strong>element is recreated from scratch</strong>. This includes re-running lifecycle hooks, re-subscribing, re-rendering child components.</p>
+  </div>
+
+  <div class="compare">
+    <div class="compare-box con">
+      <h4>❌ Disadvantages of *ngIf</h4>
+      <ul class="lst">
+        <li>Destroys and recreates component every toggle — <strong>expensive</strong></li>
+        <li>Re-runs <code>ngOnInit</code>, re-fetches data on every show</li>
+        <li>Loses local component state when hidden</li>
+        <li>Animations need extra handling</li>
+        <li>Old template syntax — not aligned with Angular 19's new control flow</li>
+        <li>Cannot easily add an else condition without <code>ng-template</code></li>
+        <li>Imports <code>CommonModule</code> needed in standalone</li>
+      </ul>
+    </div>
+    <div class="compare-box pro">
+      <h4>✅ When *ngIf is Fine</h4>
+      <ul class="lst">
+        <li>When element should truly NOT exist in DOM</li>
+        <li>Saves memory — no unused DOM nodes</li>
+        <li>Security: prevents invisible form fields being submitted</li>
+        <li>For low-frequency toggles (modal open/close)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="border-color: rgba(0,212,255,0.2);">
+    <h3 style="color:var(--accent);">🆕 Angular 17+ Solution: @if / @else / @for / @switch</h3>
+    <p>Angular 17 introduced new <strong>built-in control flow syntax</strong>. No more asterisk syntax, no CommonModule import needed, better performance and type inference.</p>
+    <pre><span class="cm">&lt;!-- OLD way with *ngIf --&gt;</span>
+&lt;div *ngIf="isLoggedIn; else notLoggedIn"&gt;Welcome!&lt;/div&gt;
+&lt;ng-template #notLoggedIn&gt;&lt;div&gt;Please login&lt;/div&gt;&lt;/ng-template&gt;
+
+<span class="cm">&lt;!-- NEW way with @if (Angular 17+) — much cleaner ✅ --&gt;</span>
+@if (isLoggedIn) {
+  &lt;div&gt;Welcome!&lt;/div&gt;
+} @else {
+  &lt;div&gt;Please login&lt;/div&gt;
+}
+
+<span class="cm">&lt;!-- OLD *ngFor --&gt;</span>
+&lt;div *ngFor="let p of products; trackBy: trackById"&gt;{{ p.name }}&lt;/div&gt;
+
+<span class="cm">&lt;!-- NEW @for — trackBy is REQUIRED (enforces best practice) --&gt;</span>
+@for (product of products; track product.id) {
+  &lt;div&gt;{{ product.name }}&lt;/div&gt;
+} @empty {
+  &lt;div&gt;No products found&lt;/div&gt;
+}</pre>
+  </div>
+
+  <div class="card">
+    <h3 style="color:#a78bfa;">🙈 *ngIf Alternative: [hidden] — When You Want to HIDE not REMOVE</h3>
+    <p>Use <code>[hidden]="condition"</code> to just visually hide with CSS (<code>display:none</code>) without destroying the component. State is preserved, lifecycle doesn't re-run.</p>
+    <pre><span class="cm">&lt;!-- Component is in DOM but hidden — preserves state --&gt;</span>
+&lt;app-heavy-chart [hidden]="!showChart"&gt;&lt;/app-heavy-chart&gt;
+
+<span class="cm">&lt;!-- vs *ngIf which destroys and recreates every time --&gt;</span>
+&lt;app-heavy-chart *ngIf="showChart"&gt;&lt;/app-heavy-chart&gt;</pre>
+  </div>
+
+  <table class="tbl">
+    <tr><th>Approach</th><th>DOM</th><th>Performance</th><th>Use When</th></tr>
+    <tr><td><code>*ngIf</code></td><td>Removed/added</td><td>Recreates — moderate cost</td><td>Element shouldn't exist at all</td></tr>
+    <tr><td><code>@if</code> (Angular 17+)</td><td>Removed/added</td><td>✅ Better than *ngIf</td><td>Same, but preferred new syntax</td></tr>
+    <tr><td><code>[hidden]</code></td><td>Always exists</td><td>Lower toggle cost, more memory</td><td>Frequent show/hide, preserve state</td></tr>
+    <tr><td><code>[style.display]</code></td><td>Always exists</td><td>Same as hidden</td><td>Custom CSS visibility control</td></tr>
+  </table>
+
+  <div class="box-interview">
+    <div class="lbl">💬 Interview Answer</div>
+    <p><code>*ngIf</code>'s main disadvantage is it destroys and recreates the component on every toggle — re-running lifecycle hooks and losing local state. For frequent toggles of heavy components, <code>[hidden]</code> keeps it in DOM without re-initializing. In Angular 17+, the new <code>@if/@else/@for</code> syntax is preferred — no CommonModule import needed, better TypeScript integration, and <code>@for</code> enforces <code>track</code> for performance.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 8: AGILE METHODOLOGY -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="t8">
+  <div class="sec-head">
+    <span class="sec-badge badge-amber">08</span>
+    <h2>Agile Methodology — What It Is &amp; How Teams Use It</h2>
+  </div>
+
+  <div class="card">
+    <h3>🏃 What is Agile?</h3>
+    <p>Agile is a way of working where instead of building the entire product at once (Waterfall), you build it in <strong>small chunks called Sprints</strong> (usually 2 weeks each). After each sprint, you have a working piece of the app that can be reviewed and improved.</p>
+    <p>Think of building a house: Waterfall = build the whole house, then see if you like it. Agile = build one room at a time, get feedback, adjust.</p>
+  </div>
+
+  <div class="sprint-board">
+    <div class="sprint-col">
+      <h4>📋 Backlog</h4>
+      <div class="ticket"><div class="tid">US-101</div>User login page</div>
+      <div class="ticket"><div class="tid">US-102</div>Product listing</div>
+      <div class="ticket"><div class="tid">US-103</div>Cart feature</div>
+      <div class="ticket"><div class="tid">US-104</div>Checkout flow</div>
+    </div>
+    <div class="sprint-col">
+      <h4>🚀 Sprint</h4>
+      <div class="ticket"><div class="tid">US-101</div>User login page</div>
+      <div class="ticket"><div class="tid">US-102</div>Product listing</div>
+    </div>
+    <div class="sprint-col">
+      <h4>⚙️ In Progress</h4>
+      <div class="ticket"><div class="tid">US-101</div>Login UI — 80%</div>
+    </div>
+    <div class="sprint-col">
+      <h4>✅ Done</h4>
+      <div class="ticket"><div class="tid">US-100</div>Project setup</div>
+      <div class="ticket"><div class="tid">US-099</div>Auth service</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📅 Agile Ceremonies (The Regular Meetings)</h3>
+    <table class="tbl">
+      <tr><th>Ceremony</th><th>How Often</th><th>Purpose</th></tr>
+      <tr><td><strong>Sprint Planning</strong></td><td>Start of each sprint</td><td>Decide what to build this sprint from the backlog</td></tr>
+      <tr><td><strong>Daily Standup</strong></td><td>Every day (15 min)</td><td>3 questions: What did I do? What will I do? Any blockers?</td></tr>
+      <tr><td><strong>Sprint Review</strong></td><td>End of sprint</td><td>Demo the completed work to stakeholders</td></tr>
+      <tr><td><strong>Sprint Retrospective</strong></td><td>End of sprint</td><td>What went well? What to improve? Action items</td></tr>
+      <tr><td><strong>Backlog Refinement</strong></td><td>Mid-sprint</td><td>Estimate and prepare next sprint's stories</td></tr>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--accent3);">📖 User Stories</h3>
+      <p>Requirements written from user's perspective:</p>
+      <div class="box-example" style="margin-top:10px">
+        <div class="lbl">Format</div>
+        <p><em>As a [user], I want to [action], so that [benefit].</em></p>
+      </div>
+      <p style="margin-top:10px;font-size:13px;color:var(--text-muted);">Example: "As a customer, I want to filter products by category so that I can find items faster."</p>
+    </div>
+    <div class="card">
+      <h3 style="color:#a78bfa;">📊 Story Points</h3>
+      <p>Relative effort estimation using numbers (1, 2, 3, 5, 8, 13). Not hours — relative complexity. The team votes on points using Planning Poker. Helps predict how much can fit in a sprint (velocity).</p>
+      <ul class="lst" style="margin-top:8px">
+        <li>1 point = trivial change</li>
+        <li>3 points = small feature</li>
+        <li>8 points = complex feature</li>
+        <li>13 points = too big, split it</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box-interview">
+    <div class="lbl">💬 Interview Answer</div>
+    <p>Agile is an iterative development methodology where work is delivered in 2-week sprints. We write requirements as user stories, estimate effort with story points in planning, update progress in daily standups, and demo completed work in sprint reviews. Retrospectives help us continuously improve our process each sprint.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 9: JIRA BLOCKER -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="t9">
+  <div class="sec-head">
+    <span class="sec-badge badge-red">09</span>
+    <h2>If You Face a Jira Blocker Issue — How Do You Handle It?</h2>
+  </div>
+
+  <div class="card">
+    <h3>🚧 What is a Blocker?</h3>
+    <p>A blocker is anything that <strong>stops you from completing your current task</strong>. Could be: waiting for API from backend, unclear requirements, access issues, dependency on another team's work, or a technical bug.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Identify and document the blocker clearly</h4>
+        <p>Update the Jira ticket with a comment: What is blocking you, since when, and what you've tried. Be specific — not just "blocked", but "waiting for backend API contract for /products endpoint".</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Flag it in Daily Standup immediately</h4>
+        <p>Don't wait. The standup question "Any blockers?" exists exactly for this. Say: "I'm blocked on [X] — I need help from [person/team]."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Ping the relevant person directly (Slack/Teams)</h4>
+        <p>Don't just wait for standup. Send a direct message with context, what you need, and by when. Be polite but clear about impact on your timeline.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Work around it — pick another task</h4>
+        <p>Don't sit idle. Pick the next story from the sprint, or do code reviews, write unit tests, improve documentation. Be productive while the blocker is being resolved.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Mock/stub if it's an API blocker</h4>
+        <p>If waiting for backend API, create a mock service or use JSON server / Mockoon to simulate the API. Continue frontend development and integrate the real API when ready.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h4>Escalate if unresolved for too long</h4>
+        <p>If the blocker persists for more than a day and impacts sprint delivery, loop in the Scrum Master or Tech Lead. They can help prioritize and unblock.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box-interview">
+    <div class="lbl">💬 Interview Answer</div>
+    <p>I update the Jira ticket with specific details about the blocker and raise it in the daily standup. Simultaneously, I reach out directly to the relevant person with context and timeline impact. While waiting, I either pick another sprint task or mock the dependency (e.g., create a JSON stub for a blocked API) so development continues. If unresolved for over a day with sprint risk, I escalate to the Scrum Master.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 10: CHALLENGES YOU FACED -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="t10">
+  <div class="sec-head">
+    <span class="sec-badge badge-purple">10</span>
+    <h2>Challenges You Have Faced — How to Answer</h2>
+  </div>
+
+  <div class="box-tip">
+    <p><strong>This is a behavioral question.</strong> Use the <strong>STAR method</strong> — Situation, Task, Action, Result. Always end with what you learned.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--accent);">⭐ STAR Method</h3>
+    <table class="tbl">
+      <tr><th>Letter</th><th>Meaning</th><th>What to say</th></tr>
+      <tr><td><strong>S</strong></td><td>Situation</td><td>What was the context/project</td></tr>
+      <tr><td><strong>T</strong></td><td>Task</td><td>What was your responsibility</td></tr>
+      <tr><td><strong>A</strong></td><td>Action</td><td>What steps did YOU take</td></tr>
+      <tr><td><strong>R</strong></td><td>Result</td><td>What was the outcome + what you learned</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--accent3);">✅ Sample Answer — Performance Challenge</h3>
+    <div class="box-example" style="margin-top:10px">
+      <div class="lbl">Example Answer (Angular)</div>
+      <p><strong>S:</strong> In our admin dashboard project, we had a data grid displaying 10,000+ records with real-time updates. Users were complaining the page was freezing.</p>
+      <p style="margin-top:8px"><strong>T:</strong> I was responsible for the frontend performance — had to fix it within the sprint.</p>
+      <p style="margin-top:8px"><strong>A:</strong> I profiled the app using Chrome DevTools and found change detection was running on every record update. I switched the component to <code>OnPush</code> strategy, implemented virtual scrolling with Angular CDK, added <code>trackBy</code> to all <code>*ngFor</code> loops, and moved the heavy grid to use AG Grid's server-side model.</p>
+      <p style="margin-top:8px"><strong>R:</strong> Page load time dropped from 8 seconds to 1.2 seconds, and frame rate improved from 12fps to 60fps. Learned that profiling first before optimizing blindly is the right approach.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:#a78bfa;">🔵 Other Common Challenge Answers</h3>
+    <ul class="lst">
+      <li><strong>Integration challenge:</strong> Integrating a third-party payment gateway mid-sprint, found their SDK was incompatible with Angular's strict CSP. Solved by wrapping it in a facade service and using Angular's DomSanitizer.</li>
+      <li><strong>Team challenge:</strong> Two team members had conflicting approaches on state management. Facilitated a short tech spike meeting, presented options with pros/cons, team voted on the approach — resolved without conflict.</li>
+      <li><strong>Deadline challenge:</strong> Feature scope was too large for the sprint. Communicated early to the PM, broke the feature into MVP and nice-to-haves, delivered the MVP on time and backlogged the rest.</li>
+      <li><strong>Learning challenge:</strong> New project used Micro Frontend architecture which I hadn't worked with. Spent the first week learning Module Federation, built a small proof-of-concept, then onboarded the team.</li>
+    </ul>
+  </div>
+
+  <div class="box-interview">
+    <div class="lbl">💬 Key Tips</div>
+    <p>Always use STAR format. Pick a technical challenge for tech interviews. Show that you took initiative, didn't blame others, communicated proactively, and learned from it. End with a positive result or improvement.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 11: FEATURE CHALLENGES -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="t11">
+  <div class="sec-head">
+    <span class="sec-badge badge-amber">11</span>
+    <h2>How Do You Deal With Feature Challenges?</h2>
+  </div>
+
+  <div class="card">
+    <h3>🧩 What "Feature Challenge" Means</h3>
+    <p>When a feature is technically complex, requirements are unclear, you're unfamiliar with the tech needed, or the feature keeps changing. How do you approach it?</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Understand before coding — clarify requirements</h4>
+        <p>Ask questions: What is the exact expected behavior? What are the edge cases? What does "done" look like? Review wireframes/mockups. A 30-minute clarification call prevents 2 days of rework.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Break it down — divide into smaller tasks</h4>
+        <p>Complex features become manageable when split into pieces. Create sub-tasks in Jira. "Build checkout flow" becomes: API integration → Form validation → Payment → Success/Failure screens → Testing.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Do a technical spike if it's unfamiliar territory</h4>
+        <p>Spend 1-2 hours building a small proof-of-concept before committing. Better to discover a technical problem in a spike than mid-sprint.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Communicate timeline risk early</h4>
+        <p>If you realize the feature is larger than estimated, tell your team lead or Scrum Master early — not on the last day. "This is taking longer than expected because X, and I'll need Y more days."</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Ask for help — don't struggle alone for hours</h4>
+        <p>If stuck for 30-45 minutes, ask a teammate. It's faster for everyone. Pair programming on a tough problem is very effective.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h4>Deliver MVP first — iterate</h4>
+        <p>Build the core functionality first. Get it reviewed and merged. Then add enhancements in follow-up tasks. Don't try to perfect everything before showing anything.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box-interview">
+    <div class="lbl">💬 Interview Answer</div>
+    <p>I start by thoroughly understanding requirements before writing any code. I break the feature into sub-tasks in Jira to make it manageable. For unfamiliar tech, I do a quick spike to validate the approach. I communicate timeline risks early rather than at the deadline. I aim to deliver an MVP first and iterate — and I'm not hesitant to ask teammates for help when stuck, as collaboration is faster than struggling alone.</p>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- SECTION 12: NEW ANGULAR 19 CONCEPTS -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section" id="t12">
+  <div class="sec-head">
+    <span class="sec-badge badge-cyan">12</span>
+    <h2>New Angular 19 Concepts — Everything That's New</h2>
+  </div>
+
+  <div class="box-tip">
+    <p>Angular has been moving fast since v14. Here's a complete round-up of everything that's modern/new — grouped by category.</p>
+  </div>
+
+  <!-- STANDALONE -->
+  <div class="card" style="border-color: rgba(0,212,255,0.2);">
+    <h3 style="color:var(--accent);">⚡ 1. Standalone Components — Default in Angular 19</h3>
+    <p>No more NgModules required. Every component, directive, and pipe can be standalone and declare its own imports. Angular 19 makes standalone the default when you generate new items with the CLI.</p>
+    <pre><span class="dec">@Component</span>({
+  selector: <span class="str">'app-dashboard'</span>,
+  standalone: <span class="kw">true</span>,              <span class="cm">// default in Angular 19</span>
+  imports: [<span class="tp">CommonModule</span>, <span class="tp">RouterLink</span>, <span class="tp">ProductCardComponent</span>],
+  template: <span class="str">`...`</span>
+})</pre>
+    <div class="box-tip" style="margin-top:12px">
+      <p><strong>New in 19:</strong> <code>ng generate component my-comp</code> creates standalone by default. No need to declare in any NgModule.</p>
+    </div>
+  </div>
+
+  <!-- SIGNALS -->
+  <div class="card" style="border-color: rgba(124,58,237,0.2);">
+    <h3 style="color:#a78bfa;">📡 2. Signals — Stable &amp; Deeply Integrated</h3>
+    <p>Signals are Angular 19's first-class reactive primitive. No Zone.js needed, fine-grained updates, simpler than RxJS for local state.</p>
+    <pre><span class="cm">// signal(), computed(), effect(), linkedSignal() (NEW in 19)</span>
+count = <span class="fn">signal</span>(<span class="num">0</span>);
+doubled = <span class="fn">computed</span>(() => <span class="kw">this</span>.<span class="fn">count</span>() * <span class="num">2</span>);
+
+<span class="cm">// NEW in Angular 19: linkedSignal — writable computed signal</span>
+quantity = <span class="fn">linkedSignal</span>(() => <span class="kw">this</span>.<span class="fn">defaultQty</span>());
+<span class="cm">// Can be BOTH read AND written, recalculates if source signal changes</span>
+
+<span class="cm">// NEW: toSignal() — convert Observable to Signal</span>
+products = <span class="fn">toSignal</span>(<span class="kw">this</span>.productService.<span class="fn">getAll</span>(), { initialValue: [] });
+<span class="cm">// Use in template like: {{ products() }}</span></pre>
+  </div>
+
+  <!-- CONTROL FLOW -->
+  <div class="card" style="border-color: rgba(16,185,129,0.2);">
+    <h3 style="color:var(--accent3);">🔀 3. New Control Flow Syntax (@if, @for, @switch, @defer)</h3>
+    <p>Replaces *ngIf, *ngFor, *ngSwitch with cleaner built-in syntax. No imports needed.</p>
+    <pre><span class="cm">&lt;!-- @if / @else if / @else --&gt;</span>
+@if (user.role === 'admin') {
+  &lt;app-admin-panel /&gt;
+} @else if (user.role === 'manager') {
+  &lt;app-manager-view /&gt;
+} @else {
+  &lt;app-user-view /&gt;
+}
+
+<span class="cm">&lt;!-- @for with @empty --&gt;</span>
+@for (item of cartItems; track item.id) {
+  &lt;app-cart-item [item]="item" /&gt;
+} @empty {
+  &lt;p&gt;Your cart is empty&lt;/p&gt;
+}
+
+<span class="cm">&lt;!-- @defer — POWERFUL: lazy load component when it's visible --&gt;</span>
+@defer (on viewport) {                   <span class="cm">&lt;!-- loads when scrolled into view --&gt;</span>
+  &lt;app-heavy-analytics-chart /&gt;
+} @placeholder {
+  &lt;div&gt;Chart will load here...&lt;/div&gt;   <span class="cm">&lt;!-- shown before load --&gt;</span>
+} @loading {
+  &lt;div&gt;Loading chart...&lt;/div&gt;          <span class="cm">&lt;!-- shown while loading --&gt;</span>
+} @error {
+  &lt;div&gt;Failed to load chart&lt;/div&gt;      <span class="cm">&lt;!-- shown on error --&gt;</span>
+}</pre>
+    <div class="box-tip" style="margin-top:12px">
+      <p><strong>@defer triggers:</strong> <code>on viewport</code> | <code>on idle</code> | <code>on interaction</code> | <code>on hover</code> | <code>on timer(2s)</code></p>
+    </div>
+  </div>
+
+  <!-- ZONELESS -->
+  <div class="card" style="border-color: rgba(245,158,11,0.2);">
+    <h3 style="color:var(--accent4);">🚀 4. Zoneless Change Detection (Experimental in 19)</h3>
+    <p>Remove Zone.js completely. Angular uses Signals to know exactly what changed. Faster startup, smaller bundle, better debugging.</p>
+    <pre><span class="cm">// app.config.ts — Enable zoneless</span>
+<span class="kw">export const</span> appConfig = {
+  providers: [
+    <span class="fn">provideExperimentalZonelessChangeDetection</span>()  <span class="cm">// Removes Zone.js</span>
+  ]
+};</pre>
+    <p style="margin-top:10px; font-size:13px; color:var(--text-muted);">With zoneless, all state changes must be done through Signals or mark dirty manually. The future of Angular performance.</p>
+  </div>
+
+  <!-- INPUT/OUTPUT SIGNALS -->
+  <div class="card">
+    <h3 style="color:var(--accent);">🔌 5. Signal-Based Inputs &amp; Outputs (Angular 17.1+)</h3>
+    <p>New <code>input()</code>, <code>output()</code>, and <code>model()</code> functions replace <code>@Input</code> and <code>@Output</code> decorators. They're signals — better type inference, required inputs, transform functions.</p>
+    <pre><span class="kw">export class</span> <span class="tp">ProductCardComponent</span> {
+  <span class="cm">// Signal Input — required</span>
+  product = <span class="fn">input</span>.<span class="fn">required</span>&lt;<span class="tp">Product</span>&gt;();
+
+  <span class="cm">// Signal Input — with default</span>
+  currency = <span class="fn">input</span>(<span class="str">'USD'</span>);
+
+  <span class="cm">// Signal Input — with transform (auto-convert string to number)</span>
+  price = <span class="fn">input</span>(<span class="num">0</span>, { transform: <span class="tp">numberAttribute</span> });
+
+  <span class="cm">// Signal Output — replaces @Output + EventEmitter</span>
+  addToCart = <span class="fn">output</span>&lt;<span class="tp">Product</span>&gt;();
+
+  <span class="cm">// Model — two-way binding signal (replaces @Input + @Output pair)</span>
+  isSelected = <span class="fn">model</span>(<span class="kw">false</span>);
+
+  <span class="fn">onAdd</span>() {
+    <span class="kw">this</span>.addToCart.<span class="fn">emit</span>(<span class="kw">this</span>.<span class="fn">product</span>());  <span class="cm">// product() is a signal — call as fn</span>
+  }
+}</pre>
+  </div>
+
+  <!-- SSR IMPROVEMENTS -->
+  <div class="card">
+    <h3 style="color:#a78bfa;">🌐 6. Improved SSR — Incremental Hydration (Angular 19)</h3>
+    <p>Angular 19 adds incremental hydration — parts of the page hydrate lazily, not all at once. Combined with <code>@defer</code>, you can defer hydration of non-critical components.</p>
+    <pre><span class="cm">// Enable hydration in SSR app</span>
+<span class="fn">provideClientHydration</span>(<span class="fn">withIncrementalHydration</span>())
+
+<span class="cm">&lt;!-- Defer hydration until user interacts --&gt;</span>
+@defer (hydrate on interaction) {
+  &lt;app-comment-section /&gt;
+}</pre>
+  </div>
+
+  <!-- ROUTE REDIRECTS -->
+  <div class="card">
+    <h3 style="color:var(--accent3);">7. New Route Redirect Functions (Angular 19)</h3>
+    <p>Redirects can now be functions, not just static strings — enabling dynamic redirects based on user state.</p>
+    <pre>{
+  path: <span class="str">'old-route'</span>,
+  redirectTo: (info: <span class="tp">RedirectCommand</span>) => {
+    <span class="kw">const</span> auth = <span class="fn">inject</span>(<span class="tp">AuthService</span>);
+    <span class="kw">return</span> auth.isAdmin ? <span class="str">'/admin-dashboard'</span> : <span class="str">'/home'</span>;
+  }
+}</pre>
+  </div>
+
+  <!-- QUICK SUMMARY TABLE -->
+  <table class="tbl">
+    <tr><th>Feature</th><th>Angular Version</th><th>Status in 19</th></tr>
+    <tr><td>Standalone Components</td><td>v14</td><td><span class="tag t-green">Default</span></td></tr>
+    <tr><td>Signals (signal, computed, effect)</td><td>v16</td><td><span class="tag t-green">Stable</span></td></tr>
+    <tr><td>@if / @for / @switch syntax</td><td>v17</td><td><span class="tag t-green">Stable</span></td></tr>
+    <tr><td>@defer (lazy loading blocks)</td><td>v17</td><td><span class="tag t-green">Stable</span></td></tr>
+    <tr><td>input() / output() / model()</td><td>v17.1</td><td><span class="tag t-green">Stable</span></td></tr>
+    <tr><td>linkedSignal()</td><td>v19</td><td><span class="tag t-cyan">New in 19</span></td></tr>
+    <tr><td>toSignal() / fromSignal()</td><td>v16+</td><td><span class="tag t-green">Stable</span></td></tr>
+    <tr><td>Incremental Hydration</td><td>v19</td><td><span class="tag t-cyan">New in 19</span></td></tr>
+    <tr><td>Zoneless Change Detection</td><td>v18+</td><td><span class="tag t-amber">Experimental</span></td></tr>
+    <tr><td>Functional redirectTo</td><td>v19</td><td><span class="tag t-cyan">New in 19</span></td></tr>
+  </table>
+
+  <div class="box-interview">
+    <div class="lbl">💬 Interview Answer</div>
+    <p>Key new Angular concepts: Standalone components are now the default (no NgModules). Signals provide fine-grained reactivity with <code>signal()</code>, <code>computed()</code>, and new <code>linkedSignal()</code> in v19. The new control flow syntax <code>@if/@for/@defer</code> replaces directive-based counterparts — <code>@defer</code> is especially powerful for lazy loading DOM blocks. Signal-based <code>input()</code>/<code>output()</code>/<code>model()</code> replace decorators, and zoneless change detection is experimental — the future of Angular performance.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUICK REFERENCE -->
+<div style="background: var(--surface); border: 1px solid var(--border); border-radius:8px; padding:28px; margin-bottom: 40px;">
+  <div style="font-family:'Syne',sans-serif; font-size:18px; font-weight:700; color:var(--accent); margin-bottom:20px;">⚡ Quick Reference — All Topics</div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.5px; color:var(--text-dim); text-transform:uppercase; margin-bottom:10px;">Angular Topics</div>
+      <ul class="lst">
+        <li>Two input ways: <code>ngModel+ngModelChange</code> vs <code>FormControl+valueChanges</code></li>
+        <li>API: <code>provideHttpClient()</code> → Service → <code>ngOnInit subscribe</code></li>
+        <li>Empty route: <code>path:'', redirectTo:'home', pathMatch:'full'</code></li>
+        <li>Wildcard <code>**</code> must be LAST route</li>
+        <li>Change Detection: Default=all, OnPush=smart, <code>detach()</code>=manual</li>
+        <li>DI: <code>@Injectable({providedIn:'root'})</code> = singleton</li>
+        <li>Unique validation: <code>AsyncValidatorFn</code> + <code>debounceTime</code></li>
+        <li>*ngIf destroys DOM; <code>[hidden]</code> just hides; <code>@if</code> is new syntax</li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.5px; color:var(--text-dim); text-transform:uppercase; margin-bottom:10px;">Soft Skills &amp; Angular 19</div>
+      <ul class="lst">
+        <li>Blocker: document → standup → ping → work around → escalate</li>
+        <li>Challenges: use STAR method (Situation Task Action Result)</li>
+        <li>Feature challenge: clarify → break down → spike → communicate → MVP</li>
+        <li>Angular 19: Standalone default, Signals stable</li>
+        <li><code>@if/@for/@defer</code> replace *ngIf/*ngFor</li>
+        <li><code>input()/output()/model()</code> replace @Input/@Output</li>
+        <li><code>linkedSignal()</code> = writable computed signal (NEW)</li>
+        <li>Zoneless CD = future of Angular (experimental)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>Angular 19 · Part 2 Interview Guide · Good Luck Tomorrow! 🚀</footer>
+</div>
+
+</body>
+</html>

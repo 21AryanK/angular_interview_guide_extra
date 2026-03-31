@@ -446,7 +446,7 @@
 <div class="wrap">
 
 <!-- TOC -->
-<div class="toc">
+<div class="toc" id="toc">
   <div class="toc-title">📋 What's Inside</div>
   <div class="toc-grid">
     <a href="#t1"><span class="num">01</span> Two Input Ways</a>
@@ -1583,6 +1583,51 @@ products = <span class="fn">toSignal</span>(<span class="kw">this</span>.product
 
 <footer>Angular 19 · Part 2 Interview Guide · Good Luck Tomorrow! 🚀</footer>
 </div>
+
+<!-- Floating scroll-to-index button -->
+<button id="tocBtn" onclick="document.getElementById('toc').scrollIntoView({behavior:'smooth'})" title="Go to Index">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="3" y1="6" x2="21" y2="6"/>
+    <line x1="3" y1="12" x2="15" y2="12"/>
+    <line x1="3" y1="18" x2="18" y2="18"/>
+  </svg>
+  <span>Index</span>
+</button>
+
+<style>
+  #tocBtn {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    background: #00d4ff;
+    color: #070d19;
+    border: none;
+    border-radius: 50px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 24px rgba(0,212,255,0.35), 0 2px 8px rgba(0,0,0,0.4);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  #tocBtn:hover {
+    background: #33ddff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,212,255,0.5), 0 2px 8px rgba(0,0,0,0.4);
+  }
+  #tocBtn:active {
+    transform: translateY(0);
+  }
+  @media(max-width:480px) {
+    #tocBtn { bottom: 20px; right: 20px; padding: 10px 16px; font-size: 12px; }
+  }
+</style>
 
 </body>
 </html>
